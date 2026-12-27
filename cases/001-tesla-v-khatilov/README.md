@@ -45,7 +45,7 @@
 |---|---|
 | Same-day interview while the subject was remote and still controlled the laptop. | **Contain quietly.** Preserve logs, endpoint, email, chat and cloud audit data before anyone knows they are a suspect. |
 | Investigators could only watch the screen; they could not control the mouse, keyboard or Dropbox account. | **Treat it as criminal.** Potential intellectual property theft, not a policy conversation. Open a criminal-intelligence track and brief law enforcement partners. |
-| The subject deleted the Dropbox client and local information during the call. | **Find the destination and the network.** Who is receiving the data? Is anyone inside the company assisting? Are there physical, foreign or counterintelligence dimensions? |
+| The subject deleted the Dropbox client and local information during the call. | **Find the destination and the network.** Who is receiving the data? Is anyone inside the company assisting? Are there physical, foreign or counterintelligence dimensions? Treat the recipient as a beneficiary or possible co-conspirator until the evidence proves otherwise. |
 | Tesla admitted it could not confirm whether he took more files, shared them or moved them elsewhere. | **Buy time and visibility.** Let the activity run only under written legal review and a deadline, and only when monitoring can capture the destination. |
 | The case stayed civil. A confidential settlement, not a finding of fact, closed it. | **Confront once, at the end.** After evidence is preserved and the network is mapped, coordinate the interview and takedown with legal and law enforcement. |
 
@@ -65,9 +65,13 @@ When I first look at this file, I do not treat it as an HR problem. It is a pote
 
 ### The "let it ride" decision
 
-Letting the activity continue is a contained surveillance decision, not indecision. I would require a written decision with legal approval, clear success criteria and a hard deadline. The subject is not tipped off while the team maps the destination and network. If the activity shows imminent irrecoverable harm, or if monitoring cannot actually see where the data is going, the decision flips to immediate containment.
+Letting the activity continue is a contained surveillance decision, not indecision. The subject is not tipped off while the team maps the destination and network. But the decision needs a leash. If the activity shows imminent irrecoverable harm, if monitoring cannot actually see where the data is going, or if the evidence plan is at risk, the decision flips to immediate containment even if that tips the subject.
 
-**Canary files and special data.** One option is to place properly authorized canary documents or unique markers in the data set so movement can be traced without contaminating the evidentiary record. This must be approved by Legal, documented, and handled so it does not alter original evidence, plant evidence, entrap or affect innocent users. Special software must stay inside lawful monitoring and evidence-handling rules. This is not legal advice.
+**The authorization lane.** Before the team lets activity continue, the decision needs legal approval, a defined monitoring scope, a named decision-maker, a realistic ability to observe the destination, success criteria, a hard deadline and a review date, and written stop conditions: imminent irrecoverable harm, loss of visibility, risk to evidence preservation, or law enforcement direction. Without those, "let it ride" is hope, not a strategy.
+
+**Beneficiary is not automatically a co-conspirator.** The investigation should test whether an external recipient is an innocent receiver, a beneficiary, or a co-conspirator with an agreement. Call them a beneficiary or possible co-conspirator until the evidence supports more. The same discipline applies to other employees: look for assistance, do not assume it.
+
+**Canary files and special data.** One option is to place legally approved canary documents or unique markers in the data set so movement can be traced without contaminating the evidentiary record. This must be approved by Legal, documented, and handled so it does not alter original evidence, plant evidence, entrap or affect innocent users. Special software must stay inside lawful monitoring and evidence-handling rules. This is not legal advice.
 
 ## 5. What the record says about the controls
 
@@ -119,7 +123,7 @@ When the employee is a sworn officer, the same contain-first logic still applies
 - Preserve first: legal hold, logs, email, chat, cloud audit, endpoint, physical access and CCTV if relevant.
 - Contain quietly where possible. Do not interview, do not warn, do not disable anything that tips the subject unless harm is imminent.
 - Brief Legal, HR and the appropriate law enforcement partner. Decide the referral path early.
-- Map the data, the destination, the beneficiary and anyone inside or outside the company who may be assisting.
+- Map the data, the destination, the beneficiary or possible co-conspirator, and anyone inside or outside the company who may be assisting.
 - Check the physical dimension: badge access, meetings, travel, devices, packages, relationships.
 - Write the "let it ride" decision: justification, legal approval, monitoring scope, evidence plan, review date and stop conditions.
 - Plan the endgame before acting: preservation, isolation, interview, termination and injunctive relief.
