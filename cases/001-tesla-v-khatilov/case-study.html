@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contain First, Interview Later: Tesla v. Khatilov (2021)</title>
+<style>
+  :root {
+    --navy: #12243b;
+    --slate: #27384a;
+    --muted: #5a6b7c;
+    --accent: #0d7a6f;
+    --accent-light: #e7f4f1;
+    --paper: #ffffff;
+    --wash: #f4f6f8;
+    --line: #d8dee5;
+    --amber: #9a5b00;
+    --red: #a52a2a;
+  }
+  * { box-sizing: border-box; }
+  html { background: #dfe4ea; }
+  body {
+    margin: 0;
+    padding: 32px 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--slate);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 54px 62px 58px;
+    box-shadow: 0 8px 30px rgba(18, 36, 59, 0.12);
+  }
+  header {
+    border-bottom: 4px solid var(--accent);
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    font-size: 34px;
+    line-height: 1.14;
+    margin: 0 0 8px;
+    letter-spacing: -0.4px;
+  }
+  .subtitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .byline {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    font-size: 22px;
+    margin: 34px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin: 22px 0 8px;
+  }
+  p { margin: 0 0 12px; }
+  .lede {
+    background: var(--accent-light);
+    border-left: 5px solid var(--accent);
+    padding: 18px 22px;
+    margin: 0 0 26px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  .lede strong { color: var(--navy); }
+  .label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 3px;
+    vertical-align: 2px;
+    margin-left: 4px;
+    color: #fff;
+  }
+  .disclosed { background: #2f6f4e; }
+  .inferred { background: #7a5b16; }
+  .simulated { background: #5b4b8a; }
+  .unknown { background: #7a2e2e; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 18px;
+    font-size: 13.5px;
+    page-break-inside: avoid;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 9px 11px;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+  td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .timeline {
+    border-left: 3px solid var(--accent);
+    margin: 14px 0 22px 8px;
+    padding-left: 22px;
+  }
+  .event { position: relative; margin-bottom: 15px; }
+  .event:before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .event .date {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 13px;
+  }
+  .event .what { font-size: 14px; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    background: var(--wash);
+    color: var(--slate);
+    border: 1px solid var(--line);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 12px 0 18px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 18px;
+    background: #fff;
+  }
+  .card.mistake { border-top: 4px solid var(--red); }
+  .card.fix { border-top: 4px solid var(--accent); }
+  .card h3 { margin-top: 0; font-size: 15px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; }
+  .card li { margin-bottom: 7px; font-size: 14px; }
+  .flow {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0 22px;
+    page-break-inside: avoid;
+  }
+  .flow .step {
+    flex: 1;
+    background: var(--wash);
+    border-top: 4px solid var(--navy);
+    padding: 11px 10px 12px;
+    font-size: 12.5px;
+  }
+  .flow .step b { display: block; color: var(--navy); font-size: 13px; margin-bottom: 4px; }
+  .flow .step.active { background: var(--accent-light); border-top-color: var(--accent); }
+  ul, ol { margin: 6px 0 14px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li {
+    padding: 8px 12px 8px 34px;
+    border: 1px solid var(--line);
+    margin-bottom: 7px;
+    position: relative;
+    background: #fff;
+    font-size: 14px;
+  }
+  .checklist li:before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 11px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+  }
+  blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    color: var(--navy);
+    border-left: 4px solid var(--navy);
+    background: var(--wash);
+  }
+  .note {
+    background: var(--wash);
+    border: 1px solid var(--line);
+    padding: 13px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 18px 0;
+  }
+  .warning {
+    background: #fff8e6;
+    border-left: 4px solid var(--amber);
+    padding: 12px 16px;
+    font-size: 13.5px;
+    margin: 14px 0;
+  }
+  .sources { font-size: 13px; }
+  .sources li { margin-bottom: 9px; }
+  footer {
+    margin-top: 38px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  @media print {
+    html { background: #fff; }
+    body { padding: 0; font-size: 10.4pt; }
+    .page { max-width: none; padding: 0.55in 0.6in; box-shadow: none; }
+    h1 { font-size: 25pt; }
+    h2 { font-size: 15pt; margin-top: 20pt; }
+    h3 { font-size: 11pt; }
+    .lede { font-size: 11pt; }
+    table { font-size: 9.2pt; }
+    .two-col { gap: 12px; }
+    .flow { gap: 5px; }
+    .flow .step { font-size: 8.4pt; }
+    .event .what { font-size: 10pt; }
+    a { color: var(--navy); text-decoration: none; }
+    .page-break { page-break-before: always; }
+  }
+  @media (max-width: 700px) {
+    .page { padding: 30px 22px; }
+    .two-col { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="kicker">Public-Source Insider Risk Case Study</div>
+    <h1>Contain First, Interview Later</h1>
+    <div class="subtitle">Tesla v. Khatilov (2021): a reconstruction of a rapid insider theft and the cost of early confrontation</div>
+    <div class="byline">Prepared by Christian Silva &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; Public sources only</div>
+  </header>
+
+  <div class="lede">
+    <strong>Key finding.</strong> Tesla's complaint describes a fast exfiltration and a costly investigative sequence: the company detected an unauthorized download of about 26,000 files on January 6, 2021, and interviewed the employee that same day while he still controlled the laptop and the personal Dropbox account. By the end of the interview, evidence had been deleted in front of the investigators. The lesson is not that Tesla failed to notice. The lesson is that it confronted a potential criminal investigation as an administrative interview, before it contained the data and found out where the information was going.
+  </div>
+
+  <h2>1. Case at a glance</h2>
+  <table>
+    <tr><th style="width:22%">Item</th><th>What the public record shows</th></tr>
+    <tr><td><strong>Dispute</strong></td><td><em>Tesla, Inc. v. Alex Khatilov</em>, No. 4:21-cv-00528-YGR (N.D. Cal.)</td></tr>
+    <tr><td><strong>Actor</strong></td><td>Newly hired Senior Software Quality Assurance Engineer, responsible for environmental, health and safety automation scripts.</td></tr>
+    <tr><td><strong>Data</strong></td><td>Tesla alleged proprietary quality-assurance automation scripts for its WARP Drive system, roughly 200 man-years of work over twelve years, written in Python.</td></tr>
+    <tr><td><strong>Access</strong></td><td>Scripts were limited to about 40 quality-assurance engineers out of roughly 50,000 employees; only eight people could grant access. The new hire could reach files unrelated to his assigned EHS system.</td></tr>
+    <tr><td><strong>Signal</strong></td><td>Tesla's information security team detected the download of up to approximately 26,000 files on January 6, 2021, through monitoring software.</td></tr>
+    <tr><td><strong>Response</strong></td><td>Same-day Microsoft Teams interview while the employee worked remotely; he delayed screen sharing, deleted the Dropbox desktop application, and later claimed he had "forgot" the files. He was terminated that day.</td></tr>
+    <tr><td><strong>Outcome</strong></td><td>Tesla sued on January 22, 2021, obtained a temporary restraining order that day and a preliminary injunction on February 3. The parties settled in August 2021 for a confidential payment, a three-year permanent injunction and audit rights.</td></tr>
+  </table>
+
+  <p><span class="label disclosed">DISCLOSED</span> These facts come from Tesla's complaint and the parties' stipulated dismissal. The allegations were not proven at trial. A settlement is not an admission of liability. <span class="label unknown">UNKNOWN</span> The monitoring product, rule logic, internal interview plan and whether law enforcement was contacted are not disclosed in the public docket reviewed for this analysis.</p>
+
+  <h2>2. Timeline</h2>
+  <div class="timeline">
+    <div class="event"><div class="date">Dec 28, 2020</div><div class="what">Hired as Senior Software QA Engineer, assigned to EHS automation scripts. <span class="tag">Disclosed</span></div></div>
+    <div class="event"><div class="date">Dec 31, 2020</div><div class="what">Allegedly begins downloading thousands of files and transferring them to a personal Dropbox account. <span class="tag">Disclosed allegation</span></div></div>
+    <div class="event"><div class="date">Jan 4, 2021</div><div class="what">Bulk download activity completed; additional files downloaded January 6. <span class="tag">Disclosed allegation</span></div></div>
+    <div class="event"><div class="date">Jan 6, 2021</div><div class="what">Information security detects up to about 26,000 files and concludes the transfer was unauthorized. <span class="tag">Disclosed</span></div></div>
+    <div class="event"><div class="date">Jan 6, 2021</div><div class="what">Same-day remote interview. He claims only personal documents, delays screen share for over a minute while deleting, then admits thousands of files and says he "forgot." Terminated that day. <span class="tag">Disclosed allegation</span></div></div>
+    <div class="event"><div class="date">Jan 22, 2021</div><div class="what">Tesla files suit; court enters temporary restraining order. <span class="tag">Disclosed</span></div></div>
+    <div class="event"><div class="date">Feb 3, 2021</div><div class="what">Preliminary injunction entered. <span class="tag">Disclosed</span></div></div>
+    <div class="event"><div class="date">Aug 25, 2021</div><div class="what">Parties file stipulated dismissal and proposed permanent injunction. <span class="tag">Disclosed</span></div></div>
+    <div class="event"><div class="date">Aug 30, 2021</div><div class="what">Court grants dismissal and permanent injunction: confidential payment, three-year injunction, audit rights. <span class="tag">Disclosed</span></div></div>
+  </div>
+
+  <h2>3. The decision I would change</h2>
+  <div class="two-col">
+    <div class="card mistake">
+      <h3>What the complaint describes</h3>
+      <ul>
+        <li>Same-day interview while the subject was remote and still controlled the laptop.</li>
+        <li>Investigators could only watch the screen; they could not control the mouse, keyboard or Dropbox account.</li>
+        <li>The subject deleted the Dropbox client and local information during the call.</li>
+        <li>Tesla admitted it could not confirm whether he took more files, shared them or moved them elsewhere.</li>
+        <li>The case stayed civil. A confidential settlement, not a finding of fact, closed it.</li>
+      </ul>
+    </div>
+    <div class="card fix">
+      <h3>What I would do instead</h3>
+      <ul>
+        <li><strong>Contain quietly.</strong> Preserve logs, endpoint, email, chat and cloud audit data before anyone knows they are a suspect.</li>
+        <li><strong>Treat it as criminal.</strong> Potential intellectual property theft, not a policy conversation. Open a criminal-intelligence track and brief law enforcement partners.</li>
+        <li><strong>Find the destination and the network.</strong> Who is receiving the data? Is anyone inside the company assisting? Are there physical, foreign or counterintelligence dimensions?</li>
+        <li><strong>Buy time and visibility.</strong> Let the activity run only under written legal review and a deadline, and only when monitoring can capture the destination.</li>
+        <li><strong>Confront once, at the end.</strong> After evidence is preserved and the network is mapped, coordinate the interview and takedown with legal and law enforcement.</li>
+      </ul>
+    </div>
+  </div>
+
+  <blockquote>At the outset, this is not just an administrative issue. This is a crime. There is no reason to call him out and confront him while the evidence is still on a device and an account he controls.</blockquote>
+
+  <h2>4. My investigative posture: potential criminal case</h2>
+  <p>When I first look at this file, I do not treat it as an HR problem. It is a potential criminal investigation with a possible counterintelligence dimension until the facts show otherwise. The immediate question is not "what does he say?" It is "where is the information going, and who else is helping him?"</p>
+
+  <h3>What I want to understand before any interview</h3>
+  <table>
+    <tr><th style="width:23%">Question</th><th>What I would run down</th></tr>
+    <tr><td><strong>Destination</strong></td><td>Personal cloud and email accounts, foreign or competitor domains, encrypted channels, external contacts, where files were viewed or shared after upload.</td></tr>
+    <tr><td><strong>Network</strong></td><td>Other employees, contractors, vendors, friends or family involved; anyone with access to the same account; who received files or helped cover tracks.</td></tr>
+    <tr><td><strong>Pattern</strong></td><td>New-hire timing, access outside the assigned role, volume, off-hours activity, new devices, sync clients, portable media, travel, physical meetings and badge access.</td></tr>
+    <tr><td><strong>Counterintelligence</strong></td><td>Any indication of a foreign government, foreign company or proxy beneficiary; the nature of the data; whether the theft is IP, client data or security architecture.</td></tr>
+    <tr><td><strong>Containment</strong></td><td>What can be frozen or monitored without alerting the subject; what cannot wait because the harm is imminent and irreversible.</td></tr>
+  </table>
+
+  <h3>The "let it ride" decision</h3>
+  <p>Letting the activity continue is a contained surveillance decision, not indecision. I would require a written decision with legal approval, clear success criteria and a hard deadline. The subject is not tipped off while the team maps the destination and network. If the activity shows imminent irrecoverable harm, or if monitoring cannot actually see where the data is going, the decision flips to immediate containment.</p>
+
+  <div class="warning">
+    <strong>Canary files and "poisoning" the data.</strong> One option is to place properly authorized canary documents or unique markers in the data set so movement can be traced without contaminating the evidentiary record. This must be approved by Legal, documented, and handled so it does not alter original evidence, plant evidence, entrap, or affect innocent users. Special software must stay inside lawful monitoring and evidence-handling rules. This is not legal advice.
+  </div>
+
+  <div class="flow">
+    <div class="step"><b>1. Preserve</b>Legal hold, endpoint image, logs, email, chat, cloud audit, badge and physical access data.</div>
+    <div class="step"><b>2. Contain quietly</b>Reduce risk without tipping. Immediate action only if harm is imminent and irreversible.</div>
+    <div class="step"><b>3. See the whole network</b>Destination, beneficiary, possible accomplices, physical and foreign links.</div>
+    <div class="step active"><b>4. Corroborate</b>Legal and law enforcement partners; decide scope and duration of monitoring.</div>
+    <div class="step"><b>5. Endgame</b>Preserve, isolate, interview as subject, terminate, refer, injunctive relief.</div>
+  </div>
+
+  <h2>5. What the record says about the controls</h2>
+  <table>
+    <tr><th style="width:18%">Layer</th><th style="width:40%">What existed or was alleged</th><th>Gap</th></tr>
+    <tr><td><strong>Access</strong></td><td>About 40 QA engineers had access; only eight could grant it.</td><td>A new hire on a separate EHS system could reach the WARP Drive script repository. Team-level access was broader than need-to-know.</td></tr>
+    <tr><td><strong>Policy</strong></td><td>NDA and Internet Usage Policy prohibited unauthorized copying and personal cloud storage.</td><td>The policy did not stop installation of Dropbox or the upload.</td></tr>
+    <tr><td><strong>Detection</strong></td><td>Monitoring software detected about 26,000 files on January 6.</td><td>Detection came after several days of exfiltration. The complaint does not disclose the rule or whether destination was monitored.</td></tr>
+    <tr><td><strong>Egress</strong></td><td>No disclosed block on consumer cloud sync.</td><td>Unsanctioned personal cloud storage on a corporate laptop was an open channel.</td></tr>
+    <tr><td><strong>Behavior</strong></td><td>No disclosed new-hire anomaly alert.</td><td>A three-day-old employee downloading thousands of files outside his system did not trigger a stop.</td></tr>
+    <tr><td><strong>Response</strong></td><td>Same-day interview, termination, civil suit, injunction.</td><td>Confronted the subject before isolating the device or preserving the external account. Evidence was deleted during the interview.</td></tr>
+  </table>
+
+  <h3>Controls I would prioritize</h3>
+  <ul>
+    <li><strong>Access minimization:</strong> new-hire and role-change access reviews; repository-level need-to-know; remove inherited access that does not match the job.</li>
+    <li><strong>Egress control:</strong> block or require approval for personal cloud-sync clients on corporate devices; alert on unsanctioned cloud destinations.</li>
+    <li><strong>DLP / CASB:</strong> inspect uploads, not just downloads; flag sensitive repository names, volume and destination.</li>
+    <li><strong>UEBA:</strong> baseline each role; alert on new-hire bulk access, access outside assigned systems, and off-hours transfers.</li>
+    <li><strong>Evidence preservation:</strong> a tested remote-isolation and forensic-collection playbook for remote employees. Never let a subject drive a screen share during an interview.</li>
+  </ul>
+
+  <h2>6. Why the interview can wait</h2>
+  <p>An early interview only makes sense when it buys something that preservation cannot: a location of a missing person, an imminent threat, a victim at risk, or a co-conspirator who will otherwise disappear. In an IP theft case, an interview mostly gives the subject a warning and a chance to delete. The interview is the end of the investigation, not the beginning.</p>
+
+  <h3>What a disciplined endgame looks like</h3>
+  <ol>
+    <li><strong>Evidence preserved:</strong> device image, cloud and email logs, network logs, physical access, anything the monitoring captured.</li>
+    <li><strong>Network mapped:</strong> destination account, external beneficiaries, possible internal accomplices, physical or foreign contacts.</li>
+    <li><strong>Legal and law enforcement aligned:</strong> counsel and partners decide timing, seizure, referral and civil remedies.</li>
+    <li><strong>Subject classified correctly:</strong> a subject, not a witness. Interview plan assumes minimization and possible destruction.</li>
+    <li><strong>Interview conducted with control:</strong> devices secured, no screen-share control by the subject, HR and counsel present, questions documented, no promises or threats.</li>
+    <li><strong>Action:</strong> terminate, disable access, preserve privileges, refer for criminal review, seek immediate injunctive relief if needed.</li>
+  </ol>
+
+  <h3>Five questions for the end, not the start</h3>
+  <ol>
+    <li>Walk me through how you use personal cloud storage on your work laptop and what you have uploaded.</li>
+    <li>What Tesla files have you copied, downloaded or sent to any personal account or device?</li>
+    <li>What business reason did you have for each transfer?</li>
+    <li>Who else has access to those accounts or copies of those files?</li>
+    <li>What other devices, accounts, people or locations should we know about?</li>
+  </ol>
+
+  <h3>Public-sector parallel</h3>
+  <p>When the employee is a sworn officer, the same contain-first logic still applies, with a different rights framework. Florida Statute 112 rights and the agency's procedure must be preserved. The officer may be a witness, a subject, or an administrative suspect from the start, and the line of questioning changes accordingly. If criminal exposure exists, the public corruption unit is notified immediately. If the issue is administrative and high-liability, such as excessive force or drinking on duty, the agency intervenes at once: bring the officer in, assess, connect them with EAP, peer support or the police psychologist, and modify duty so they are off the road and not carrying a firearm while the case proceeds. You can protect the agency, the public and the employee at the same time if you follow the procedure.</p>
+
+  <h2>7. The 24-hour checklist I would bring to a new case</h2>
+  <ul class="checklist">
+    <li>Open it as a potential criminal investigation, not an HR matter.</li>
+    <li>Preserve first: legal hold, logs, email, chat, cloud audit, endpoint, physical access and CCTV if relevant.</li>
+    <li>Contain quietly where possible. Do not interview, do not warn, do not disable anything that tips the subject unless harm is imminent.</li>
+    <li>Brief Legal, HR and the appropriate law enforcement partner. Decide the referral path early.</li>
+    <li>Map the data, the destination, the beneficiary and anyone inside or outside the company who may be assisting.</li>
+    <li>Check the physical dimension: badge access, meetings, travel, devices, packages, relationships.</li>
+    <li>Write the "let it ride" decision: justification, legal approval, monitoring scope, evidence plan, review date and stop conditions.</li>
+    <li>Plan the endgame before acting: preservation, isolation, interview, termination and injunctive relief.</li>
+  </ul>
+
+  <h2>8. Limits of this analysis</h2>
+  <ul>
+    <li><strong>Allegations only:</strong> the company's complaint is one side of the case. The record reviewed does not include a trial verdict or finding of fact.</li>
+    <li><strong>Settlement is not proof:</strong> the August 2021 settlement is not an admission of liability.</li>
+    <li><strong>Simulated judgment:</strong> my recommendations are a professional reconstruction, not a claim about what Tesla's team actually did or why.</li>
+    <li><strong>Unknowns:</strong> the monitoring product and rules, whether the device or account was preserved before the interview, whether law enforcement was contacted, and the full contents or destination of the Dropbox account.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li><em>Tesla, Inc. v. Khatilov</em>, No. 4:21-cv-00528-YGR (N.D. Cal.), Complaint, Dkt. 1 (filed Jan. 22, 2021). <a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.372304/gov.uscourts.cand.372304.1.0_1.pdf">storage.courtlistener.com/recap/.../372304.1.0_1.pdf</a></li>
+    <li><em>Tesla, Inc. v. Khatilov</em>, Joint Stipulation of Dismissal and Proposed Stipulated Permanent Injunction, Dkt. 33 (filed Aug. 25, 2021). <a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.372304/gov.uscourts.cand.372304.33.0.pdf">storage.courtlistener.com/recap/.../372304.33.0.pdf</a></li>
+    <li>CourtListener docket, <em>Tesla, Inc. v. Khatilov</em>, No. 4:21-cv-00528 (N.D. Cal.). <a href="https://www.courtlistener.com/docket/36968980/tesla-inc-v-khatilov/">courtlistener.com/docket/36968980/tesla-inc-v-khatilov/</a></li>
+    <li>Docket order granting dismissal and permanent injunction, Dkt. 34 (Aug. 30, 2021).</li>
+  </ol>
+
+  <footer>
+    Public-source case study prepared by Christian Silva. No confidential, proprietary, BSO, CJIS or law-enforcement records were used. This is investigative analysis, not legal advice. All allegations remain allegations; the reconstruction and judgment sections are explicitly labeled as analysis. &nbsp;·&nbsp; December 2026
+  </footer>
+</div>
+</body>
+</html>
