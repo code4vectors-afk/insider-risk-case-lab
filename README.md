@@ -9,6 +9,11 @@ Each case starts from public court records or public reporting. I separate what 
 | # | Case | Focus | Read |
 |---|---|---|---|
 | 001 | *Tesla, Inc. v. Khatilov* (N.D. Cal. 2021) | Rapid exfiltration by a new hire, personal cloud storage, early confrontation, evidence destruction | [Markdown](cases/001-tesla-v-khatilov/README.md) · [PDF](cases/001-tesla-v-khatilov/case-study.pdf) · [HTML](cases/001-tesla-v-khatilov/case-study.html) |
+| 002 | *United States v. Levandowski* (N.D. Cal. 2020) | Pre-departure executive theft, source repository and personal cloud, forensic laptop review, criminal plea | [Markdown](cases/002-us-v-levandowski/README.md) |
+
+## Glossary
+
+[Speak the Language: Insider Risk & Investigations Glossary](GLOSSARY.md) translates plain-English phrases into the terms investigators, lawyers and security leaders use, with a quick-swap table and standards map.
 
 ## How to read a case
 
@@ -18,6 +23,8 @@ Each case starts from public court records or public reporting. I separate what 
 - **Unknown:** cannot be determined from the public source.
 
 Allegations in a complaint stay allegations. A settlement is not an admission of liability. Nothing here is legal advice.
+
+See the [glossary](GLOSSARY.md) for the industry term behind the plain-English phrase.
 
 ## Why this exists
 
